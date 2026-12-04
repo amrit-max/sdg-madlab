@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">sdg</string>
+    <string name="app_name">AquaWise</string>
+    <string name="splash_tagline">Smart Water &amp; AI Footprint Tracking</string>
+    <string name="welcome_title">Conserve Every Drop</string>
+    <string name="welcome_subtitle">Track your personal water consumption, monitor your AI digital water footprint, and build sustainable habits.</string>
+    <string name="get_started">Get Started</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="reset_password">Reset Password</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_track">Track</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_challenges">Challenges</string>
+    <string name="nav_profile">Profile</string>
 </resources>

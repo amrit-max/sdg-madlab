@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- AquaWise Color Palette -->
+    <color name="primary">#0D3B66</color>
+    <color name="primary_variant">#1D4ED8</color>
+    <color name="secondary">#00A896</color>
+    <color name="secondary_variant">#0EA5E9</color>
+    <color name="accent_green">#10B981</color>
+    <color name="background_light">#F8FAFC</color>
+    <color name="surface_light">#FFFFFF</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="divider">#E2E8F0</color>
+
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 </resources>
