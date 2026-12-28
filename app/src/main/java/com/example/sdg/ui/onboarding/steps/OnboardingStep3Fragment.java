@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.sdg.databinding.FragmentOnboardingStep3KitchenBinding;
 import com.example.sdg.ui.onboarding.OnboardingViewModel;
 
-public class OnboardingStep3Fragment extends Fragment {
+public class OnboardingStep3Fragment extends Fragment implements com.example.sdg.ui.onboarding.OnboardingStep {
     private FragmentOnboardingStep3KitchenBinding binding;
     private OnboardingViewModel viewModel;
 
@@ -23,12 +23,22 @@ public class OnboardingStep3Fragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void save() {
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding.etDishwashingMethod.setSimpleItems(new String[]{"By hand at the sink", "Dishwasher"});
+        binding.etDishwashingMethod.setText("By hand at the sink", false);
+    }
+
+    @Override
+    public boolean save() {
         String meals = binding.etMealsPrepared.getText() != null ? binding.etMealsPrepared.getText().toString().trim() : "";
         String method = binding.etDishwashingMethod.getText() != null ? binding.etDishwashingMethod.getText().toString().trim() : "";
 
-        viewModel.getCurrentUser().setMealsPrepared(meals.isEmpty() ? 3 : Integer.parseInt(meals));
-        viewModel.getCurrentUser().setDishwashingMethod(method.isEmpty() ? "Sink" : method);
+        viewModel.getCurrentUser().setMealsPrepared(com.example.sdg.utils.DayUtils.safeInt(meals, 3));
+        viewModel.getCurrentUser().setDishwashingMethod(method.isEmpty() ? "By hand at the sink" : method);
+        viewModel.getCurrentUser().setDishwasherUsage(method.toLowerCase().contains("dishwasher"));
+        return true;
     }
 
     @Override

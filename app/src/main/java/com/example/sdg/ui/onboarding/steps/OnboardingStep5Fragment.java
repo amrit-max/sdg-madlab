@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.sdg.databinding.FragmentOnboardingStep5OtherBinding;
 import com.example.sdg.ui.onboarding.OnboardingViewModel;
 
-public class OnboardingStep5Fragment extends Fragment {
+public class OnboardingStep5Fragment extends Fragment implements com.example.sdg.ui.onboarding.OnboardingStep {
     private FragmentOnboardingStep5OtherBinding binding;
     private OnboardingViewModel viewModel;
 
@@ -23,9 +23,11 @@ public class OnboardingStep5Fragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void save() {
+    @Override
+    public boolean save() {
         viewModel.getCurrentUser().setGardening(binding.cbGardening.isChecked());
         viewModel.getCurrentUser().setVehicleWashing(binding.cbVehicleWashing.isChecked());
+        return true;
     }
 
     @Override

@@ -7,7 +7,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="6. AI Usage Footprint"
+        android:text="6. AI use"
         android:textColor="@color/primary"
         android:textSize="18sp"
         android:textStyle="bold" />
@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:hint="AI Platforms Used (e.g. ChatGPT, Claude)"
+        android:hint="AI tools you use (e.g. ChatGPT, Claude)"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -30,7 +30,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:hint="Average Prompts Per Day"
+        android:hint="Prompts per day (roughly)"
         style="@style/Widget.Material3.TextInputLayout.OutlinedBox">
 
         <com.google.android.material.textfield.TextInputEditText
@@ -45,7 +45,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Do you use AI Image / Video Generation?"
+        android:text="I generate images or videos with AI"
         android:textSize="16sp" />
 
 </LinearLayout>

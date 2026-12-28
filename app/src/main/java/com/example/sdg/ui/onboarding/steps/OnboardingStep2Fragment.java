@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.sdg.databinding.FragmentOnboardingStep2BathroomBinding;
 import com.example.sdg.ui.onboarding.OnboardingViewModel;
 
-public class OnboardingStep2Fragment extends Fragment {
+public class OnboardingStep2Fragment extends Fragment implements com.example.sdg.ui.onboarding.OnboardingStep {
     private FragmentOnboardingStep2BathroomBinding binding;
     private OnboardingViewModel viewModel;
 
@@ -23,14 +23,24 @@ public class OnboardingStep2Fragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void save() {
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        binding.etFlushType.setSimpleItems(new String[]{"Single flush", "Dual flush"});
+        binding.etFlushType.setText("Single flush", false);
+    }
+
+    @Override
+    public boolean save() {
         String showers = binding.etShowersDaily.getText() != null ? binding.etShowersDaily.getText().toString().trim() : "";
         String duration = binding.etShowerDuration.getText() != null ? binding.etShowerDuration.getText().toString().trim() : "";
         String flush = binding.etFlushType.getText() != null ? binding.etFlushType.getText().toString().trim() : "";
 
-        viewModel.getCurrentUser().setShowersDaily(showers.isEmpty() ? 1 : Integer.parseInt(showers));
-        viewModel.getCurrentUser().setShowerDurationMinutes(duration.isEmpty() ? 8 : Integer.parseInt(duration));
-        viewModel.getCurrentUser().setToiletFlushType(flush.isEmpty() ? "Standard" : flush);
+        viewModel.getCurrentUser().setShowersDaily(com.example.sdg.utils.DayUtils.safeInt(showers, 1));
+        viewModel.getCurrentUser().setShowerDurationMinutes(com.example.sdg.utils.DayUtils.safeInt(duration, 8));
+        viewModel.getCurrentUser().setToiletFlushType(flush.isEmpty() ? "Single flush" : flush);
+        viewModel.getCurrentUser().setTapUsageBrushing(binding.cbTapBrushing.isChecked());
+        return true;
     }
 
     @Override

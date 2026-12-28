@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -43,7 +44,13 @@ public class RecommendationsAdapter extends RecyclerView.Adapter<Recommendations
         RecommendationEntity rec = recommendations.get(position);
         holder.tvTitle.setText(rec.getTitle());
         holder.tvDescription.setText(rec.getDescription());
-        holder.tvCategory.setText("Category: " + rec.getCategory() + " • Est. Savings: " + String.format(Locale.getDefault(), "%.0f L", rec.getEstimatedSavingLitres()));
+        holder.tvWhy.setText(rec.getProblemIdentified());
+        double litres = rec.getEstimatedSavingLitres();
+        holder.tvSaving.setText(litres < 10
+                ? String.format(Locale.getDefault(), "%.1f L/wk", litres)
+                : String.format(Locale.getDefault(), "%.0f L/wk", litres));
+        holder.tvCategory.setText(rec.getCategory() + " · " + rec.getDifficultyLevel() + " · " + rec.getPriority() + " impact");
+        holder.ivIcon.setImageResource(iconFor(rec.getCategory()));
 
         holder.btnComplete.setOnClickListener(v -> {
             if (listener != null) listener.onComplete(rec);
@@ -59,8 +66,22 @@ public class RecommendationsAdapter extends RecyclerView.Adapter<Recommendations
         return recommendations.size();
     }
 
+    private static int iconFor(String category) {
+        if (category == null) return R.drawable.ic_bulb;
+        switch (category) {
+            case "Bathroom": return R.drawable.ic_shower;
+            case "Laundry": return R.drawable.ic_laundry;
+            case "Kitchen": return R.drawable.ic_glass;
+            case "Outdoor": return R.drawable.ic_leaf;
+            case "AI": return R.drawable.ic_chip;
+            case "Home": return R.drawable.ic_home;
+            default: return R.drawable.ic_bulb;
+        }
+    }
+
     static class ViewHolder extends RecyclerView.ViewHolder {
-        TextView tvTitle, tvDescription, tvCategory;
+        TextView tvTitle, tvDescription, tvCategory, tvWhy, tvSaving;
+        ImageView ivIcon;
         Button btnComplete, btnDismiss;
 
         ViewHolder(@NonNull View itemView) {
@@ -68,6 +89,9 @@ public class RecommendationsAdapter extends RecyclerView.Adapter<Recommendations
             tvTitle = itemView.findViewById(R.id.tvTitle);
             tvDescription = itemView.findViewById(R.id.tvDescription);
             tvCategory = itemView.findViewById(R.id.tvCategory);
+            tvWhy = itemView.findViewById(R.id.tvWhy);
+            tvSaving = itemView.findViewById(R.id.tvSaving);
+            ivIcon = itemView.findViewById(R.id.ivIcon);
             btnComplete = itemView.findViewById(R.id.btnComplete);
             btnDismiss = itemView.findViewById(R.id.btnDismiss);
         }

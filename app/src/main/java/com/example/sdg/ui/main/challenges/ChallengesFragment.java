@@ -4,7 +4,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -12,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.example.sdg.databinding.FragmentChallengesBinding;
 import com.example.sdg.ui.main.gamification.GamificationViewModel;
+import com.example.sdg.utils.Session;
 import java.util.Locale;
 
 public class ChallengesFragment extends Fragment {
@@ -19,7 +19,6 @@ public class ChallengesFragment extends Fragment {
     private GamificationViewModel viewModel;
     private ChallengesAdapter challengesAdapter;
     private AchievementsAdapter achievementsAdapter;
-    private final String currentUserId = "default_user";
 
     @Nullable
     @Override
@@ -33,38 +32,36 @@ public class ChallengesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        challengesAdapter = new ChallengesAdapter(challenge -> {
-            viewModel.rewardXp(currentUserId, challenge.getRewardXp(), () -> {
-                Toast.makeText(requireContext(), "Claimed +" + challenge.getRewardXp() + " XP!", Toast.LENGTH_SHORT).show();
-            });
-        });
-
+        challengesAdapter = new ChallengesAdapter();
         achievementsAdapter = new AchievementsAdapter();
-
         binding.recyclerViewChallenges.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerViewChallenges.setAdapter(challengesAdapter);
-
         binding.recyclerViewAchievements.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.recyclerViewAchievements.setAdapter(achievementsAdapter);
 
-        viewModel.getGamificationLiveData().observe(getViewLifecycleOwner(), ug -> {
-            if (ug != null) {
-                binding.tvLevelName.setText(ug.getCurrentLevel());
-                binding.tvXpCount.setText(String.format(Locale.getDefault(), "%d XP", ug.getTotalXp()));
-                binding.tvCurrentStreak.setText(String.format(Locale.getDefault(), "🔥 %d Days", ug.getCurrentStreak()));
-                binding.tvLongestStreak.setText(String.format(Locale.getDefault(), "🏆 %d Days", ug.getLongestStreak()));
-            }
+        viewModel.getSnapshot().observe(getViewLifecycleOwner(), s -> {
+            int xp = s.stats.getTotalXp();
+            int next = viewModel.xpForNextLevel(xp);
+            binding.tvLevelName.setText(s.stats.getCurrentLevel());
+            binding.tvXpCount.setText(String.format(Locale.getDefault(), "%d / %d XP", xp, next));
+            binding.progressBarXp.setMax(next);
+            binding.progressBarXp.setProgress(xp);
+            binding.tvCurrentStreak.setText(days(s.stats.getCurrentStreak()));
+            binding.tvLongestStreak.setText(days(s.stats.getLongestStreak()));
+            binding.tvBadgeCount.setText(String.format(Locale.getDefault(), "%d of %d", s.unlockedCount, s.badges.size()));
+            challengesAdapter.setChallenges(s.challenges);
+            achievementsAdapter.setAchievements(s.badges);
         });
+    }
 
-        viewModel.getChallengesLiveData().observe(getViewLifecycleOwner(), list -> {
-            challengesAdapter.setChallenges(list);
-        });
+    @Override
+    public void onResume() {
+        super.onResume();
+        viewModel.load(Session.USER_ID);
+    }
 
-        viewModel.getAchievementsLiveData().observe(getViewLifecycleOwner(), list -> {
-            achievementsAdapter.setAchievements(list);
-        });
-
-        viewModel.loadGamificationData(currentUserId);
+    private static String days(int n) {
+        return n == 1 ? "1 day" : n + " days";
     }
 
     @Override

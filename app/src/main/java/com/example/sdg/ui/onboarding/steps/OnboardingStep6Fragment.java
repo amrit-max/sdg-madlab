@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.sdg.databinding.FragmentOnboardingStep6AiBinding;
 import com.example.sdg.ui.onboarding.OnboardingViewModel;
 
-public class OnboardingStep6Fragment extends Fragment {
+public class OnboardingStep6Fragment extends Fragment implements com.example.sdg.ui.onboarding.OnboardingStep {
     private FragmentOnboardingStep6AiBinding binding;
     private OnboardingViewModel viewModel;
 
@@ -23,13 +23,15 @@ public class OnboardingStep6Fragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void save() {
+    @Override
+    public boolean save() {
         String platforms = binding.etAiPlatforms.getText() != null ? binding.etAiPlatforms.getText().toString().trim() : "";
         String prompts = binding.etPromptsPerDay.getText() != null ? binding.etPromptsPerDay.getText().toString().trim() : "";
 
         viewModel.getCurrentUser().setAiPlatforms(platforms.isEmpty() ? "ChatGPT" : platforms);
-        viewModel.getCurrentUser().setPromptsPerDay(prompts.isEmpty() ? 15 : Integer.parseInt(prompts));
+        viewModel.getCurrentUser().setPromptsPerDay(com.example.sdg.utils.DayUtils.safeInt(prompts, 15));
         viewModel.getCurrentUser().setImageGenUsage(binding.cbImageGen.isChecked());
+        return true;
     }
 
     @Override

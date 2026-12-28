@@ -28,7 +28,13 @@ public class NotificationHelper {
     public static void showNotification(Context context, int notificationId, String title, String message) {
         createNotificationChannel(context);
         NotificationCompat.Builder builder = new NotificationCompat.Builder(context, CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setSmallIcon(com.example.sdg.R.drawable.ic_stat_drop)
+                .setColor(0xFF0F8B7E)
+                .setContentIntent(android.app.PendingIntent.getActivity(context, 0,
+                        new android.content.Intent(context, com.example.sdg.ui.splash.SplashActivity.class)
+                                .setFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK),
+                        android.app.PendingIntent.FLAG_IMMUTABLE | android.app.PendingIntent.FLAG_UPDATE_CURRENT))
+                .setStyle(new NotificationCompat.BigTextStyle().bigText(message))
                 .setContentTitle(title)
                 .setContentText(message)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)

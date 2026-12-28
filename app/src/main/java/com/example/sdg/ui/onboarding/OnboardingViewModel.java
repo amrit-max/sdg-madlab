@@ -13,7 +13,8 @@ public class OnboardingViewModel extends AndroidViewModel {
     public OnboardingViewModel(@NonNull Application application) {
         super(application);
         userRepository = new UserRepository(application);
-        currentUser = new UserEntity("temp_user", "", "");
+        currentUser = new UserEntity(com.example.sdg.utils.Session.USER_ID,
+                "", "");
     }
 
     public UserEntity getCurrentUser() {

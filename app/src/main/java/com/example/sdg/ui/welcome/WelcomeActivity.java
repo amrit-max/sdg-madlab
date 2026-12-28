@@ -4,8 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.sdg.databinding.ActivityWelcomeBinding;
-import com.example.sdg.ui.auth.LoginActivity;
-import com.example.sdg.ui.main.MainHostActivity;
+import com.example.sdg.ui.onboarding.OnboardingActivity;
 
 public class WelcomeActivity extends AppCompatActivity {
     private ActivityWelcomeBinding binding;
@@ -17,14 +16,8 @@ public class WelcomeActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         binding.btnGetStarted.setOnClickListener(v -> {
-            Intent intent = new Intent(WelcomeActivity.this, MainHostActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(this, OnboardingActivity.class));
             finish();
-        });
-
-        binding.btnLogin.setOnClickListener(v -> {
-            Intent intent = new Intent(WelcomeActivity.this, LoginActivity.class);
-            startActivity(intent);
         });
     }
 }

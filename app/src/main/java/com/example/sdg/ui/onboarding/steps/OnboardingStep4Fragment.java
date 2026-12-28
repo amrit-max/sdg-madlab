@@ -11,7 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.sdg.databinding.FragmentOnboardingStep4LaundryBinding;
 import com.example.sdg.ui.onboarding.OnboardingViewModel;
 
-public class OnboardingStep4Fragment extends Fragment {
+public class OnboardingStep4Fragment extends Fragment implements com.example.sdg.ui.onboarding.OnboardingStep {
     private FragmentOnboardingStep4LaundryBinding binding;
     private OnboardingViewModel viewModel;
 
@@ -23,9 +23,12 @@ public class OnboardingStep4Fragment extends Fragment {
         return binding.getRoot();
     }
 
-    public void save() {
+    @Override
+    public boolean save() {
         String loads = binding.etLaundryLoads.getText() != null ? binding.etLaundryLoads.getText().toString().trim() : "";
-        viewModel.getCurrentUser().setLaundryLoadsPerWeek(loads.isEmpty() ? 2 : Integer.parseInt(loads));
+        viewModel.getCurrentUser().setWashingMachineAvailable(true);
+        viewModel.getCurrentUser().setLaundryLoadsPerWeek(com.example.sdg.utils.DayUtils.safeInt(loads, 2));
+        return true;
     }
 
     @Override
