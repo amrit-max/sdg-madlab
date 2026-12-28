@@ -9,19 +9,23 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@color/background_light"
-        android:padding="16dp">
+        android:clipToPadding="false"
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Header / Greeting & Level -->
+            <!-- Greeting + streak -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -30,61 +34,60 @@
                     android:orientation="vertical">
 
                     <TextView
-                        android:id="@+id/tvUserLevel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Water Beginner • 150 XP"
-                        android:textColor="@color/secondary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:text="Good to see you,"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
 
                     <TextView
                         android:id="@+id/tvUserName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="Alex"
+                        android:textColor="@color/text_primary"
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvUserLevel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Alex Morgan"
-                        android:textColor="@color/primary"
-                        android:textSize="22sp"
+                        android:text="Water Beginner · 0 XP"
+                        android:textColor="@color/secondary"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
-                <com.google.android.material.card.MaterialCardView
+                <TextView
+                    android:id="@+id/tvStreak"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/surface_light"
-                    app:cardCornerRadius="20dp"
-                    app:strokeWidth="1dp"
-                    app:strokeColor="@color/divider">
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        android:paddingTop="8dp"
-                        android:paddingBottom="8dp"
-                        android:gravity="center_vertical">
-
-                        <TextView
-                            android:id="@+id/tvStreak"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="🔥 7 Days"
-                            android:textColor="@color/primary"
-                            android:textStyle="bold" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
+                    android:background="@drawable/bg_chip"
+                    android:drawableStart="@drawable/ic_flame"
+                    android:drawablePadding="4dp"
+                    android:drawableTint="@color/accent_amber"
+                    android:gravity="center_vertical"
+                    android:paddingStart="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="6dp"
+                    android:text="0 days"
+                    android:textColor="#8A4B00"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
 
-            <!-- Combined Footprint Card (Direct + Indirect) -->
+            <!-- Today's footprint -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="20dp"
                 app:cardBackgroundColor="@color/primary"
-                app:cardCornerRadius="16dp">
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -95,25 +98,35 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="TOTAL ESTIMATED WATER FOOTPRINT"
-                        android:textColor="@color/secondary"
-                        android:textSize="12sp"
+                        android:drawableStart="@drawable/ic_drop"
+                        android:drawablePadding="6dp"
+                        android:drawableTint="@color/secondary_light"
+                        android:gravity="center_vertical"
+                        android:text="Today's water footprint"
+                        android:textColor="@color/secondary_light"
+                        android:textSize="14sp"
                         android:textStyle="bold" />
 
                     <TextView
                         android:id="@+id/tvCombinedFootprint"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="130.5 L"
+                        android:layout_marginTop="4dp"
+                        android:text="0.0 L"
                         android:textColor="@color/white"
-                        android:textSize="36sp"
+                        android:textSize="40sp"
                         android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="#2A5578" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
+                        android:layout_marginTop="14dp"
                         android:baselineAligned="false"
                         android:orientation="horizontal">
 
@@ -126,17 +139,17 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Direct Household (Measured)"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="11sp" />
+                                android:text="At home"
+                                android:textColor="@color/text_on_dark_muted"
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/tvDirectWaterVal"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="112.0 L"
+                                android:text="0.0 L"
                                 android:textColor="@color/white"
-                                android:textSize="16sp"
+                                android:textSize="18sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
 
@@ -149,67 +162,99 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Indirect AI (Estimated)"
-                                android:textColor="@color/text_secondary"
-                                android:textSize="11sp" />
+                                android:text="From AI use (est.)"
+                                android:textColor="@color/text_on_dark_muted"
+                                android:textSize="13sp" />
 
                             <TextView
                                 android:id="@+id/tvAiWaterVal"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="18.5 L"
-                                android:textColor="@color/secondary"
-                                android:textSize="16sp"
+                                android:text="0.0 L"
+                                android:textColor="@color/secondary_light"
+                                android:textSize="18sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Smart Insights Card -->
+            <!-- Tip of the day -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardRecommendationPreview"
+                android:clickable="true"
+                android:focusable="true"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/surface_light"
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/secondary_container"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/divider">
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:orientation="horizontal"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="💡 Smart Conservation Insight"
-                        android:textColor="@color/secondary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:backgroundTint="@color/white"
+                        android:contentDescription="@null"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_bulb"
+                        app:tint="@color/secondary" />
 
-                    <TextView
-                        android:id="@+id/tvSmartInsight"
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Your showering activity accounts for the largest share of your recorded household water usage. Shorter showers can save up to 30L daily."
-                        android:textColor="@color/text_primary"
-                        android:textSize="14sp" />
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Try this today"
+                            android:textColor="@color/secondary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvTopRecommendation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:lineSpacingExtra="2dp"
+                            android:text="Loading your tips…"
+                            android:textColor="@color/text_primary"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="See all tips →"
+                            android:textColor="@color/secondary"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Weekly Trend Chart Card -->
+            <!-- Weekly trend -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 app:cardBackgroundColor="@color/surface_light"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/divider">
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -220,10 +265,22 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Weekly Consumption Trend"
-                        android:textColor="@color/primary"
+                        android:drawableStart="@drawable/ic_insights"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/primary"
+                        android:gravity="center_vertical"
+                        android:text="Last 7 days"
+                        android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Litres per day, home + AI"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
 
                     <com.github.mikephil.charting.charts.LineChart
                         android:id="@+id/lineChartDashboard"
@@ -234,37 +291,40 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Personalized Recommendation Preview Card -->
+            <!-- Insight computed from the last 7 days of logs -->
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardRecommendationPreview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="14dp"
                 app:cardBackgroundColor="@color/surface_light"
                 app:cardCornerRadius="16dp"
-                app:strokeWidth="1dp"
-                app:strokeColor="@color/divider">
+                app:cardElevation="0dp"
+                app:strokeColor="@color/divider"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
+                    android:orientation="horizontal"
                     android:padding="16dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="🎯 Top Recommendation"
-                        android:textColor="@color/primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                    <ImageView
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:background="@drawable/bg_icon_circle"
+                        android:contentDescription="@null"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_insights"
+                        app:tint="@color/primary" />
 
                     <TextView
-                        android:id="@+id/tvTopRecommendation"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/tvSmartInsight"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:text="Shorter Showers: Reduce shower duration by 2 minutes."
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:lineSpacingExtra="2dp"
+                        android:text=""
                         android:textColor="@color/text_primary"
                         android:textSize="14sp" />
                 </LinearLayout>

@@ -4,70 +4,90 @@ import android.content.Context;
 import com.example.sdg.data.local.AquaWiseDatabase;
 import com.example.sdg.data.local.dao.RecommendationDao;
 import com.example.sdg.data.local.entity.RecommendationEntity;
-import com.google.firebase.firestore.FirebaseFirestore;
-import java.util.HashMap;
+import com.example.sdg.domain.engine.RecommendationEngine;
+import com.example.sdg.utils.DayUtils;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 
 public class RecommendationRepository {
+    private static final ExecutorService EXECUTOR = Executors.newSingleThreadExecutor();
+
+    private final AquaWiseDatabase db;
     private final RecommendationDao dao;
-    private final ExecutorService executor;
+    private final RecommendationEngine engine = new RecommendationEngine();
+
+    public static class Result {
+        public List<RecommendationEntity> active;
+        public double savedLitresPerWeek;
+        public int completedCount;
+    }
 
     public RecommendationRepository(Context context) {
-        AquaWiseDatabase db = AquaWiseDatabase.getInstance(context);
+        db = AquaWiseDatabase.getInstance(context);
         dao = db.recommendationDao();
-        executor = Executors.newSingleThreadExecutor();
     }
 
-    private FirebaseFirestore getFirestore() {
-        try {
-            return FirebaseFirestore.getInstance();
-        } catch (Exception e) {
-            return null;
+    /**
+     * Re-run the engine against the latest profile and logs, store new tips, refresh the
+     * numbers on open tips, and drop open tips whose rule no longer applies.
+     */
+    public void refresh(String userId, Consumer<Result> callback) {
+        EXECUTOR.execute(() -> callback.accept(refreshSync(userId)));
+    }
+
+    public Result refreshSync(String userId) {
+        long from = DayUtils.addDays(System.currentTimeMillis(), -6);
+        long to = DayUtils.addDays(System.currentTimeMillis(), 1);
+        List<RecommendationEntity> candidates = engine.generate(userId,
+                db.userDao().getUserById(userId),
+                db.waterActivityDao().getActivitiesBetween(userId, from, to),
+                db.aiUsageDao().getAiUsagesBetween(userId, from, to));
+
+        Set<String> ids = new HashSet<>();
+        for (RecommendationEntity c : candidates) {
+            ids.add(c.getRecommendationId());
+            RecommendationEntity existing = dao.getById(c.getRecommendationId());
+            if (existing == null) {
+                dao.insertRecommendation(c);
+            } else if (!existing.isCompleted() && !existing.isDismissed()) {
+                existing.setTitle(c.getTitle());
+                existing.setDescription(c.getDescription());
+                existing.setProblemIdentified(c.getProblemIdentified());
+                existing.setEstimatedSavingLitres(c.getEstimatedSavingLitres());
+                existing.setPriority(c.getPriority());
+                dao.updateRecommendation(existing);
+            }
         }
+        for (RecommendationEntity open : dao.getActiveRecommendations(userId)) {
+            if (!ids.contains(open.getRecommendationId())) dao.deleteRecommendation(open);
+        }
+
+        Result r = new Result();
+        r.active = dao.getActiveRecommendations(userId);
+        r.savedLitresPerWeek = dao.sumCompletedSavings(userId);
+        r.completedCount = dao.countCompleted(userId);
+        return r;
     }
 
-    public void insertRecommendation(RecommendationEntity rec, Runnable onComplete) {
-        executor.execute(() -> {
-            dao.insertRecommendation(rec);
-            FirebaseFirestore firestore = getFirestore();
-            if (firestore != null) {
-                Map<String, Object> data = new HashMap<>();
-                data.put("recommendationId", rec.getRecommendationId());
-                data.put("userId", rec.getUserId());
-                data.put("title", rec.getTitle());
-                data.put("description", rec.getDescription());
-                data.put("category", rec.getCategory());
-                data.put("estimatedSavingLitres", rec.getEstimatedSavingLitres());
-                data.put("isCompleted", rec.isCompleted());
-                data.put("isDismissed", rec.isDismissed());
-
-                firestore.collection("users").document(rec.getUserId())
-                        .collection("recommendations").document(rec.getRecommendationId())
-                        .set(data);
-            }
-
-            if (onComplete != null) onComplete.run();
-        });
-    }
-
-    public void updateRecommendation(RecommendationEntity rec, Runnable onComplete) {
-        executor.execute(() -> {
+    public void markCompleted(RecommendationEntity rec, Runnable onComplete) {
+        EXECUTOR.execute(() -> {
+            rec.setCompleted(true);
+            rec.setTimestamp(System.currentTimeMillis());
             dao.updateRecommendation(rec);
-            FirebaseFirestore firestore = getFirestore();
-            if (firestore != null) {
-                firestore.collection("users").document(rec.getUserId())
-                        .collection("recommendations").document(rec.getRecommendationId())
-                        .update("isCompleted", rec.isCompleted(), "isDismissed", rec.isDismissed());
-            }
-
             if (onComplete != null) onComplete.run();
         });
     }
 
-    public List<RecommendationEntity> getActiveRecommendations(String userId) {
-        return dao.getActiveRecommendations(userId);
+    public void markDismissed(RecommendationEntity rec, Runnable onComplete) {
+        EXECUTOR.execute(() -> {
+            rec.setDismissed(true);
+            dao.updateRecommendation(rec);
+            if (onComplete != null) onComplete.run();
+        });
     }
+
 }

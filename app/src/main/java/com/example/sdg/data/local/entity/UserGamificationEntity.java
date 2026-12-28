@@ -18,11 +18,11 @@ public class UserGamificationEntity {
 
     public UserGamificationEntity(@NonNull String userId) {
         this.userId = userId;
-        this.totalXp = 150; // Starting XP
+        this.totalXp = 0;
         this.currentLevel = "Water Beginner";
-        this.currentStreak = 7;
-        this.longestStreak = 12;
-        this.lastActiveDate = System.currentTimeMillis();
+        this.currentStreak = 0;
+        this.longestStreak = 0;
+        this.lastActiveDate = 0; // never active yet
     }
 
     @NonNull

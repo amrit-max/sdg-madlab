@@ -6,7 +6,9 @@ import android.os.Handler;
 import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
 import com.example.sdg.databinding.ActivitySplashBinding;
+import com.example.sdg.ui.main.MainHostActivity;
 import com.example.sdg.ui.welcome.WelcomeActivity;
+import com.example.sdg.utils.Session;
 
 public class SplashActivity extends AppCompatActivity {
     private ActivitySplashBinding binding;
@@ -17,10 +19,12 @@ public class SplashActivity extends AppCompatActivity {
         binding = ActivitySplashBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
+        // After onboarding, the app opens straight to Home.
+        boolean onboarded = Session.isOnboarded(this);
+        Class<?> next = onboarded ? MainHostActivity.class : WelcomeActivity.class;
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            Intent intent = new Intent(SplashActivity.this, WelcomeActivity.class);
-            startActivity(intent);
+            startActivity(new Intent(SplashActivity.this, next));
             finish();
-        }, 2000);
+        }, onboarded ? 600 : 1500);
     }
 }

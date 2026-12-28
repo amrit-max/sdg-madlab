@@ -44,11 +44,15 @@ public class OnboardingActivity extends AppCompatActivity {
         });
 
         binding.btnNext.setOnClickListener(v -> {
+            // Save the answers on this page before moving on
+            androidx.fragment.app.Fragment page = getSupportFragmentManager().findFragmentByTag("f" + currentStep);
+            if (page instanceof OnboardingStep && !((OnboardingStep) page).save()) return;
+
             if (currentStep == 5) {
                 // Complete Onboarding
                 viewModel.saveOnboardingData(() -> {
                     runOnUiThread(() -> {
-                        Toast.makeText(this, "Onboarding completed!", Toast.LENGTH_SHORT).show();
+                        com.example.sdg.utils.Session.setOnboarded(this, viewModel.getCurrentUser().getName());
                         Intent intent = new Intent(OnboardingActivity.this, MainHostActivity.class);
                         startActivity(intent);
                         finishAffinity();

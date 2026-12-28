@@ -4,7 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background_light"
-    android:padding="16dp">
+    android:clipToPadding="false"
+    android:paddingStart="20dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -14,16 +18,16 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Gamification &amp; Rewards"
-            android:textColor="@color/primary"
-            android:textSize="22sp"
+            android:text="Challenges"
+            android:textColor="@color/text_primary"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Track your level, streaks, badges, and challenges"
+            android:text="Small habits, logged daily, add up."
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
@@ -33,7 +37,9 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp">
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -53,7 +59,11 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Water Beginner"
-                        android:textColor="@color/secondary"
+                        android:drawableStart="@drawable/ic_trophy"
+                        android:drawablePadding="8dp"
+                        android:drawableTint="@color/secondary_light"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/white"
                         android:textSize="18sp"
                         android:textStyle="bold" />
 
@@ -61,9 +71,9 @@
                         android:id="@+id/tvXpCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="150 / 201 XP"
-                        android:textColor="@color/white"
-                        android:textSize="16sp"
+                        android:text="0 / 201 XP"
+                        android:textColor="@color/secondary_light"
+                        android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -73,8 +83,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="8dp"
                     android:layout_marginTop="12dp"
-                    android:progress="75"
-                    android:progressTint="@color/secondary" />
+                    android:progress="0"
+                    android:progressBackgroundTint="#2A5578"
+                    android:progressTint="@color/secondary_light" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -92,15 +103,19 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Current Streak"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="11sp" />
+                            android:text="Current streak"
+                            android:textColor="@color/text_on_dark_muted"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/tvCurrentStreak"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🔥 7 Days"
+                            android:text="0 days"
+                            android:drawableStart="@drawable/ic_flame"
+                            android:drawablePadding="4dp"
+                            android:drawableTint="@color/accent_amber"
+                            android:gravity="center_vertical"
                             android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -115,16 +130,20 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Longest Streak"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="11sp" />
+                            android:text="Best streak"
+                            android:textColor="@color/text_on_dark_muted"
+                            android:textSize="13sp" />
 
                         <TextView
                             android:id="@+id/tvLongestStreak"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="🏆 12 Days"
-                            android:textColor="@color/accent_green"
+                            android:text="0 days"
+                            android:drawableStart="@drawable/ic_star"
+                            android:drawablePadding="4dp"
+                            android:drawableTint="@color/secondary_light"
+                            android:gravity="center_vertical"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -137,8 +156,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Active Challenges"
-            android:textColor="@color/primary"
+            android:text="Today's challenges"
+            android:textColor="@color/text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -149,15 +168,40 @@
             android:layout_marginTop="8dp"
             android:nestedScrollingEnabled="false" />
 
-        <!-- Achievements Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:lineSpacingExtra="2dp"
+            android:text="New challenges every day. They fill in automatically as you log."
+            android:textColor="@color/text_secondary"
+            android:textSize="13sp" />
+
+        <!-- Achievements Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Achievement Badges"
-            android:textColor="@color/primary"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:gravity="bottom"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Badges"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvBadgeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0 of 6"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerViewAchievements"

@@ -17,6 +17,12 @@ public interface AiUsageDao {
     @Query("SELECT SUM(estimatedWaterMl) FROM ai_usages WHERE userId = :userId")
     Double getTotalAiWaterMlForUser(String userId);
 
+    @Query("SELECT * FROM ai_usages WHERE userId = :userId AND timestamp >= :startTime AND timestamp < :endTime ORDER BY timestamp DESC")
+    List<AiUsageEntity> getAiUsagesBetween(String userId, long startTime, long endTime);
+
+    @Query("SELECT COUNT(*) FROM ai_usages WHERE userId = :userId")
+    int countForUser(String userId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAiUsage(AiUsageEntity usage);
 

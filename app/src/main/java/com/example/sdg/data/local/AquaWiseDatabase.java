@@ -31,7 +31,7 @@ import com.example.sdg.data.local.entity.XpTransactionEntity;
         ChallengeEntity.class,
         UserChallengeEntity.class,
         XpTransactionEntity.class
-}, version = 5, exportSchema = false)
+}, version = 6, exportSchema = false)
 public abstract class AquaWiseDatabase extends RoomDatabase {
 
     private static volatile AquaWiseDatabase INSTANCE;

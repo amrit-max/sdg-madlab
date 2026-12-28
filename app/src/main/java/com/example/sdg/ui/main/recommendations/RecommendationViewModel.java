@@ -6,60 +6,55 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import com.example.sdg.data.local.entity.RecommendationEntity;
+import com.example.sdg.data.repository.GamificationRepository;
 import com.example.sdg.data.repository.RecommendationRepository;
-import com.example.sdg.domain.engine.RecommendationEngine;
+import com.example.sdg.domain.model.GameEvent;
+import com.example.sdg.utils.UiFeedback;
 import java.util.List;
-import java.util.concurrent.Executors;
 
 public class RecommendationViewModel extends AndroidViewModel {
     private final RecommendationRepository repository;
-    private final RecommendationEngine engine;
+    private final GamificationRepository gamification;
     private final MutableLiveData<List<RecommendationEntity>> recommendationsLiveData = new MutableLiveData<>();
     private final MutableLiveData<Double> totalEstimatedSavings = new MutableLiveData<>(0.0);
+    private final MutableLiveData<Integer> completedCount = new MutableLiveData<>(0);
 
     public RecommendationViewModel(@NonNull Application application) {
         super(application);
         repository = new RecommendationRepository(application);
-        engine = new RecommendationEngine();
+        gamification = new GamificationRepository(application);
     }
 
     public LiveData<List<RecommendationEntity>> getRecommendationsLiveData() {
         return recommendationsLiveData;
     }
 
+    /** Litres per week saved by the tips the user has completed. */
     public LiveData<Double> getTotalEstimatedSavings() {
         return totalEstimatedSavings;
     }
 
-    public void loadRecommendations(String userId) {
-        Executors.newSingleThreadExecutor().execute(() -> {
-            List<RecommendationEntity> list = repository.getActiveRecommendations(userId);
-            if (list.isEmpty()) {
-                List<RecommendationEntity> initial = engine.generateInitialRecommendations(userId);
-                for (RecommendationEntity rec : initial) {
-                    repository.insertRecommendation(rec, null);
-                }
-                list = repository.getActiveRecommendations(userId);
-            }
-            recommendationsLiveData.postValue(list);
+    public LiveData<Integer> getCompletedCount() {
+        return completedCount;
+    }
 
-            double savings = 0.0;
-            for (RecommendationEntity rec : list) {
-                if (rec.isCompleted()) {
-                    savings += rec.getEstimatedSavingLitres();
-                }
-            }
-            totalEstimatedSavings.postValue(savings);
+    public void loadRecommendations(String userId) {
+        repository.refresh(userId, r -> {
+            recommendationsLiveData.postValue(r.active);
+            totalEstimatedSavings.postValue(r.savedLitresPerWeek);
+            completedCount.postValue(r.completedCount);
         });
     }
 
     public void completeRecommendation(RecommendationEntity recommendation, String userId) {
-        recommendation.setCompleted(true);
-        repository.updateRecommendation(recommendation, () -> loadRecommendations(userId));
+        repository.markCompleted(recommendation, () -> {
+            loadRecommendations(userId);
+            gamification.record(userId, GameEvent.tipCompleted(), result ->
+                    UiFeedback.show(getApplication(), "Nice — tip completed", result));
+        });
     }
 
     public void dismissRecommendation(RecommendationEntity recommendation, String userId) {
-        recommendation.setDismissed(true);
-        repository.updateRecommendation(recommendation, () -> loadRecommendations(userId));
+        repository.markDismissed(recommendation, () -> loadRecommendations(userId));
     }
 }

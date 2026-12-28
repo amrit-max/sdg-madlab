@@ -1,27 +1,33 @@
 # AquaWise - Smart Water & AI Footprint Tracker
 
-AquaWise is a native Android application developed in **Java** for personal water consumption tracking, AI-related indirect water footprint estimation, personalized conservation recommendations, and gamification.
+AquaWise is a native Android app (Java) for tracking personal water use, estimating the
+indirect water footprint of AI use, and building better habits through personalised tips
+and gamification. Everything is stored on the phone; there is no login and no cloud.
 
 ## Tech Stack
 - **Language**: Java
-- **UI Toolkit**: XML Layouts & Material Design 3
-- **Architecture**: MVVM, Repository Pattern, Single-Activity Navigation Host
-- **Local Persistence**: Room Database (SQLite)
-- **Cloud & Auth**: Firebase Authentication & Cloud Firestore
-- **Background Processing**: WorkManager
-- **Analytics & Charts**: MPAndroidChart
+- **UI**: XML layouts, Material Design 3
+- **Architecture**: MVVM + Repository, single-activity host with fragments
+- **Storage**: Room (SQLite on the device) + SharedPreferences
+- **Background work**: WorkManager (daily reminder)
+- **Charts**: MPAndroidChart
 
-## Key Features
-- **Secure Authentication**: Firebase Auth with offline session persistence.
-- **Lifestyle Onboarding**: Multi-step questionnaire capturing household size, bathroom, kitchen, laundry, and AI usage habits.
-- **Water Tracking & Calculation Engine**: CRUD operations for direct water consumption across 11 categories with measured vs. estimated accuracy tracking.
-- **AI Water Footprint Estimation**: Calculates indirect data center cooling and power generation water usage from AI prompts and image generation.
-- **Personalized Recommendations**: Hybrid rule-based and AI-powered tips with estimated water savings.
-- **Gamification & Rewards**: 5 user levels, XP progression, streaks, achievement badges, and daily challenges.
-- **Advanced Analytics**: MPAndroidChart weekly/monthly trends and unified dashboard comparison.
-- **Notifications & Offline Support**: WorkManager reminders and background synchronization.
+## Features
+- **Onboarding questionnaire**: household, bathroom, kitchen, laundry, outdoor and AI habits.
+- **Water tracking**: quick-log buttons plus 11 activity types (shower, bath, toilet, brushing,
+  dishes, cooking, drinking, laundry, garden, car wash, other) with litre estimates.
+- **AI footprint**: estimates data-centre cooling water per prompt / image / video.
+- **Dashboard**: today's home + AI footprint, a real last-7-days chart, and an insight from your logs.
+- **Recommendation engine**: 11 rules driven by the onboarding answers and last week's logs,
+  each with an estimated saving in litres per week. Completed / dismissed tips never return.
+- **Gamification**: XP with daily caps, 5 levels, day-by-day streaks, 4 daily challenges that
+  fill in automatically, and 6 badges that unlock on real conditions.
+- **Reminders**: a 7 PM WorkManager job that only notifies on days nothing was logged.
+- **Reset**: Profile → Reset app wipes all data so the demo can be run again from scratch.
 
-## Getting Started
-1. Clone the repository.
-2. Place your `google-services.json` file in the `app/` directory.
-3. Open in Android Studio, sync Gradle, and run on an emulator or device.
+## Build & run
+```
+./gradlew assembleDebug
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+Unit tests for the engines: `./gradlew testDebugUnitTest`
